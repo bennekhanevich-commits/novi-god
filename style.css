@@ -1,0 +1,68 @@
+/* Winter teal, postcard red, mandarin orange, snow. One look in light and dark mode. */
+:root{--deep:#072a38;--red:#d3213b;--red2:#9f1129;--orange:#ff8f1f;--snow:#f6fcff;--ink:#0b2d3b;
+  --t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:#06283a;color:var(--snow);color-scheme:dark;font:17px/1.45 Rubik,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+h1,h2,p{margin:0}h1{font:400 clamp(52px,16vw,88px)/1.05 Lobster,Rubik,cursive}
+:lang(he) h1{font-family:Rubik,sans-serif;font-weight:800}
+.big{min-height:56px;padding:10px 28px;border-radius:18px;background:var(--red);color:#fff;font-weight:800;font-size:20px;box-shadow:0 5px 0 var(--red2)}
+.big:active{transform:translateY(4px);box-shadow:0 1px 0 var(--red2)}
+.chip{min-height:46px;padding:6px 12px;border-radius:14px;background:var(--deep);color:var(--snow);font-size:15px;font-weight:500;line-height:1.2}
+.chip[aria-pressed=true]{background:var(--orange);color:var(--ink);font-weight:700}
+.pair{display:flex;gap:8px}.pair>*{flex:1}
+
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;pointer-events:none;padding:calc(24px + var(--t)) 16px calc(16px + var(--b))}
+#tSub{font-size:19px;font-weight:500;margin-top:4px}
+#panel{width:100%;max-width:420px;display:grid;gap:10px;pointer-events:auto}
+#count{padding:9px 12px;border-radius:14px;background:var(--deep);font-size:15px;text-align:center}
+#count b{font-variant-numeric:tabular-nums;font-size:17px;unicode-bidi:isolate}#cBest:not(:empty){display:block;color:#ffc98f}
+
+/* phone: picture on top, question card below */
+#quiz,#end{position:fixed;left:0;right:0;bottom:0;max-height:calc(100% - 110px - var(--t));overflow:auto;overscroll-behavior:contain;background:var(--snow);color:var(--ink);border-radius:26px 26px 0 0;padding:14px calc(16px + var(--r)) calc(16px + var(--b)) calc(16px + var(--l))}
+#bar{display:flex;align-items:center;gap:12px}
+.round{width:44px;height:44px;flex:none;border-radius:50%;background:#d5ebf3;display:grid;place-items:center}
+.round svg{width:20px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+#where{flex:1;line-height:1.25;font-size:15px}#where b{display:block}#qWho{color:var(--red);font-weight:700}#qPts{font-size:15px}
+#track{height:8px;margin:10px 0 12px;border-radius:8px;background:#d5ebf3;overflow:hidden}
+#fill{display:block;height:100%;width:100%;background:var(--orange);border-radius:8px}#fill.ice{background:#4cc3e0}
+#qText{font:800 clamp(20px,5.6vw,30px)/1.2 Rubik,sans-serif;text-wrap:balance;outline:0}
+#answers{display:grid;gap:8px;margin-top:12px}
+#answers button{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 14px;border-radius:15px;background:#d5ebf3;font-weight:500;line-height:1.25;text-align:start}
+#answers i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--snow);font-style:normal;font-weight:800;font-size:15px}
+@media(hover:hover){#answers button:enabled:hover{background:#b9dfec}}
+#answers button:disabled{cursor:default;color:var(--ink)}
+#answers .ok{background:#0f5b73;color:#fff!important;font-weight:700}#answers .no{background:var(--red);color:#fff!important}#answers .ok i,#answers .no i{color:var(--ink)}
+#answers .dim{opacity:.55}#answers .gone{visibility:hidden}
+#help{display:flex;gap:8px;margin-top:12px}#help .chip{flex:1;font-size:14px}#help .chip:disabled{background:#e4eff3;color:#5b7884;cursor:default;text-decoration:line-through}
+#after{margin-top:12px;display:grid;gap:12px}#aText b{display:block;font-size:19px;color:var(--red)}
+
+/* midnight: one greeting in three languages */
+#party{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:14px;text-align:center;pointer-events:none;padding:calc(5vh + var(--t)) 14px calc(26px + var(--b))}
+#party h2{display:grid;gap:.08em;font:400 clamp(34px,min(11.4vw,11vh),96px)/1.16 Lobster,Rubik,cursive;color:var(--snow);text-shadow:0 .05em 0 var(--red2),0 0 .35em #06283a,0 0 .7em #06283a}
+#party span{animation:in .7s backwards cubic-bezier(.2,1.5,.5,1)}#party span:nth-child(2){font-family:Rubik,sans-serif;font-weight:800;color:#ffc04d;animation-delay:.5s}#party span:nth-child(3){animation-delay:1s}
+@keyframes in{from{opacity:0;transform:scale(.4)}}@media(prefers-reduced-motion:reduce){#party span{animation:none}}
+#party span{white-space:nowrap}#party .big{pointer-events:auto}@media(min-aspect-ratio:1/1){#party .big{align-self:flex-end;margin-inline-end:4vw}}
+#end{text-align:center;padding-top:20px}
+#end h2{font:400 42px/1.1 Lobster,Rubik,cursive;color:var(--red)}:lang(he) #end h2{font-family:Rubik,sans-serif;font-weight:800;font-size:36px}
+#stars{display:flex;justify-content:center;gap:6px}#stars svg{width:44px;height:44px}
+#eText{margin-top:6px;white-space:pre-line}#ePair{display:grid;gap:10px;margin:16px 0 10px}
+#eTap{font-size:15px}#eMiss{text-align:start;margin-top:14px;display:grid;gap:8px}#eMiss h3{margin:4px 0 0;font-size:17px}
+#eMiss div{padding:11px 14px;border-radius:14px;background:#d5ebf3;font-size:15px}#eMiss b{display:block}
+#end .chip{background:#d5ebf3;color:var(--ink)}
+#veil{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:#05202bbd}#veil div{width:100%;max-width:340px;display:grid;gap:12px;padding:24px;border-radius:24px;background:var(--snow);color:var(--ink);text-align:center;font-weight:700;font-size:19px}#veil .chip{background:#d5ebf3;color:var(--ink)}
+
+/* PC, tablet or phone on its side: picture beside the card */
+@media(min-width:640px) and (min-aspect-ratio:1/1){
+  #menu{align-items:flex-start;text-align:start;justify-content:center;gap:24px;padding-inline:max(7vw,20px)}
+  h1{font-size:clamp(56px,8.5vw,120px)}#tSub{font-size:22px}
+  #quiz,#end{left:auto;inset-inline-end:clamp(12px,4vw,64px);right:clamp(12px,4vw,64px);width:min(54vw,620px);top:50%;bottom:auto;transform:translateY(-50%);max-height:calc(100% - 28px);border-radius:28px;padding:22px 26px 24px}
+}
+@media(max-height:500px) and (min-aspect-ratio:1/1){
+  #menu{flex-direction:row;justify-content:space-between;align-items:center;gap:16px;padding-block:8px}h1{font-size:52px}#tSub{font-size:16px}#panel{max-width:350px;gap:6px}.chip{min-height:44px}.big{min-height:46px;padding-block:4px}#count{padding:4px 10px}
+  #quiz,#end{padding:10px 16px 12px;width:58vw}#bar{margin-bottom:-2px}#track{margin:6px 0 8px}#qText{font-size:19px}#answers{grid-template-columns:1fr 1fr;margin-top:8px}#answers button{padding:6px 10px;font-size:15px}#help{margin-top:8px}
+}

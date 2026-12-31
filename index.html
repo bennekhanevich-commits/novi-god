@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Novi God quiz</title>
+<meta name="claude:search" content="A New Year's Eve trivia game about Novi God, for one or two players. Answer 12 questions on traditions, food, films and history before the clock strikes midnight; right answers hang decorations on the yolka and wrong ones let the cat knock them off. Drawn like a snowy vintage postcard in teal, red and mandarin orange, in English, Hebrew and Russian.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06283a">
+<meta name="description" content="חידון נובי גוד: 12 שאלות לפני חצות">
+<meta property="og:type" content="website">
+<meta property="og:title" content="נובי גוד · Новый год · Novi God">
+<meta property="og:description" content="חידון נובי גוד: 12 שאלות לפני חצות">
+<meta property="og:url" content="https://bennekhanevich-commits.github.io/novi-god/">
+<meta property="og:image" content="https://bennekhanevich-commits.github.io/novi-god/preview.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&family=Rubik:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="menu">
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<main id="menu">
+  <div id="titles"><h1 id="tTitle">Novi God</h1><p id="tSub">12 questions before midnight</p></div>
+  <div id="panel">
+    <div id="who" class="pair" role="group"><button id="b1" class="chip"></button><button id="b2" class="chip"></button></div>
+    <button id="bPlay" class="big">Play</button>
+    <div class="pair"><button id="bTimer" class="chip"></button><button id="bSound" class="chip"></button></div>
+    <div id="langs" class="pair" role="group" aria-label="Language"></div>
+    <p id="count"><span id="cLabel"></span> <b id="cTime"></b><span id="cBest"></span></p>
+  </div>
+</main>
+
+<section id="quiz" hidden>
+  <div id="bar">
+    <button id="bQuit" class="round" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div id="where"><b id="qNum"></b><span id="qWho"></span></div><b id="qPts"></b>
+  </div>
+  <div id="track"><i id="fill"></i></div>
+  <h2 id="qText" tabindex="-1"></h2>
+  <div id="answers"></div>
+  <div id="help"><button id="bHalf" class="chip"></button><button id="bIce" class="chip"></button></div>
+  <div id="after" hidden><p id="aText" aria-live="polite"></p><button id="bNext" class="big"></button></div>
+</section>
+
+<section id="party" hidden>
+  <h2 aria-live="polite"><span lang="ru" dir="ltr">С Новым годом!</span><span lang="he" dir="rtl">שנה טובה!</span><span lang="en" dir="ltr">Happy New Year!</span></h2>
+  <button id="bSee" class="big"></button>
+</section>
+
+<section id="end" hidden>
+  <div id="stars" aria-hidden="true"></div><h2 id="eTitle"></h2><p id="eText"></p>
+  <div id="ePair"><button id="bAgain" class="big"></button><button id="bMenu" class="chip"></button></div>
+  <p id="eTap"></p><div id="eMiss"></div>
+</section>
+
+<div id="veil" hidden><div role="dialog" aria-modal="true" aria-labelledby="vText"><p id="vText"></p><button id="bNo" class="big"></button><button id="bYes" class="chip"></button></div></div>
+
+<script src="js/strings.js"></script>
+<script src="js/questions.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/art.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
